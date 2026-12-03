@@ -75,8 +75,18 @@ function safeRemove(storage, key) {
   try { storage.removeItem(key); } catch { /* ignore */ }
 }
 
-// 已下线的模型：读取旧设置时自动换成当前预设
-const RETIRED_MODELS = ['qwen-vl-max', 'qwen-vl-plus', 'qwen-turbo', 'qvq-max', 'qwq-plus'];
+// 已下线（或即将下线）的模型：读取旧设置时自动换成当前预设
+// 2027-03-01 起 Model Studio 下线 qwen-max / qwen-plus / qwen-flash / qwen-long / qwen3-vl-plus 等
+const RETIRED_MODELS = [
+  'qwen-vl-max', 'qwen-vl-plus', 'qwen-turbo', 'qvq-max', 'qwq-plus',
+  'qwen-max', 'qwen-long',
+  'qwen-plus', 'qwen-plus-latest', 'qwen-plus-2025-01-25', 'qwen-plus-2025-04-28',
+  'qwen-plus-2025-07-14', 'qwen-plus-2025-12-01',
+  'qwen-flash', 'qwen-flash-2025-07-28',
+  'qwen3-vl-plus', 'qwen3-vl-plus-us', 'qwen3-vl-plus-2025-12-19-us',
+  'qwen3.5-flash', 'qwen3.5-flash-2026-02-23',
+  'qwen3-omni-flash', 'qwen3-coder-flash',
+];
 
 function dropRetired(overrides) {
   for (const o of Object.values(overrides || {})) {
